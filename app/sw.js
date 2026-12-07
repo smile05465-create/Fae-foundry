@@ -1,6 +1,6 @@
 // Offline cache for the FAE shell. Bump VERSION on every release.
-const VERSION = 'fae-v0.2.0';
-const ASSETS = ['./', 'index.html', 'styles.css', 'main.js', 'orb.js', 'states.js', 'chat.js',
+const VERSION = 'fae-v0.4.0';
+const ASSETS = ['./', 'index.html', 'styles.css', 'main.js', 'orb.js', 'states.js', 'chat.js', 'voice.js', 'companion.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {

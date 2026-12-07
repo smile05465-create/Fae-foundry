@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#07070c" />
+  <meta name="theme-color" content="#03030a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>FAE</title>
@@ -14,22 +14,15 @@
 </head>
 <body>
   <main>
-    <canvas id="orb" aria-label="FAE, a floating mist spirit" role="img"></canvas>
-    <p id="state-label" aria-live="polite">Idle</p>
-    <section id="chat" aria-label="Conversation with FAE">
-      <ol id="log" aria-live="polite"></ol>
-      <form id="say" autocomplete="off">
-        <input id="msg" maxlength="4000" placeholder="Talk to FAE" aria-label="Message to FAE" />
-        <button type="submit">Send</button>
-      </form>
-    </section>
-    <details class="dev">
-      <summary>Settings</summary>
-      <nav id="states" aria-label="FAE state (preview)"></nav>
-      <label class="rm"><input type="checkbox" id="rm" /> Reduce motion</label>
-      <button type="button" id="forget">Forget our chats</button>
-    </details>
+    <canvas id="orb" role="button" tabindex="0" aria-label="FAE. Tap to wake her or let her sleep. Hold for settings."></canvas>
+    <p id="hint" aria-live="polite">tap to wake</p>
   </main>
+  <dialog id="settings" aria-label="FAE settings">
+    <label class="rm"><input type="checkbox" id="rm" /> Reduce motion</label>
+    <button type="button" id="test-voice">Test her voice</button>
+    <button type="button" id="forget">Forget our talks</button>
+    <button type="button" id="close-settings">Close</button>
+  </dialog>
   <script type="module" src="main.js"></script>
 </body>
 </html>

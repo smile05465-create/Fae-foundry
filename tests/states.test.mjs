@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { STATES, STATE_NAMES, isValidState, blendState, StateMachine } from '../app/states.js';
 
-test('has exactly the five approved states', () => {
-  assert.deepEqual(STATE_NAMES.sort(), ['happy', 'idle', 'quiet', 'thinking', 'working']);
+test('has the approved states plus companion states', () => {
+  assert.deepEqual(STATE_NAMES.sort(), ['asleep', 'happy', 'idle', 'listening', 'quiet', 'speaking', 'thinking', 'working']);
 });
 
 test('every state has valid colors and motion values', () => {
