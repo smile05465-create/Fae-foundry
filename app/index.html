@@ -16,9 +16,19 @@
   <main>
     <canvas id="orb" aria-label="FAE, a floating mist spirit" role="img"></canvas>
     <p id="state-label" aria-live="polite">Idle</p>
-    <nav id="states" aria-label="FAE state (dev preview)"></nav>
-    <label class="rm"><input type="checkbox" id="rm" /> Reduce motion</label>
-    <p class="note">Phase 1 preview. Chat arrives in Phase 2.</p>
+    <section id="chat" aria-label="Conversation with FAE">
+      <ol id="log" aria-live="polite"></ol>
+      <form id="say" autocomplete="off">
+        <input id="msg" maxlength="4000" placeholder="Talk to FAE" aria-label="Message to FAE" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+    <details class="dev">
+      <summary>Settings</summary>
+      <nav id="states" aria-label="FAE state (preview)"></nav>
+      <label class="rm"><input type="checkbox" id="rm" /> Reduce motion</label>
+      <button type="button" id="forget">Forget our chats</button>
+    </details>
   </main>
   <script type="module" src="main.js"></script>
 </body>
