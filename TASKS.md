@@ -6,7 +6,7 @@ Statuses: Planned · In progress · Implemented · Tested · Verified · Deploye
 |----|------|-------|--------|----------|
 | F-001 | Inspect repo state | 0 | Verified | 2026-12-07: 1 commit, README title only. Nothing to preserve. |
 | F-002 | Foundry docs (README, ROADMAP, TASKS, DECISIONS, ARCHITECTURE, SECURITY, WORKFLOW) | 0 | Implemented | This branch |
-| F-003 | CI: run tests on every push/PR | 0 | Implemented | .github/workflows/ci.yml. Verified once the first CI run passes on GitHub. |
+| F-003 | CI: run tests on every push/PR | 0 | Verified | 2026-12-07: GitHub Actions runs 47886476453 (push) and 47886499149 (PR) passed. |
 | F-004 | FAE state model (5 states, colors, blending, state machine) | 1 | Tested | tests/states.test.mjs, 6 tests pass locally |
 | F-005 | Mist orb renderer (Canvas 2D, layered mist, breathing, drift) | 1 | Implemented | app/orb.js. Not yet visually verified on a phone. |
 | F-006 | Reduced motion (system setting + manual toggle, saved) | 1 | Implemented | app/main.js. Needs on-device check. |
