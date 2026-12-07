@@ -1,5 +1,5 @@
 // FAE chat + basic on-device memory. No API keys here: all AI calls go to the FAE Worker.
-export const WORKER_URL = ''; // set after the Cloudflare Worker is deployed (Phase 2, F-013)
+export const WORKER_URL = 'https://fae-worker.fae-foundry.workers.dev';
 const KEY = 'fae.memory.v1';
 export const MAX_KEPT = 50;      // messages stored on the device
 export const MAX_SENT = 12;      // recent messages sent per request
