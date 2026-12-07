@@ -1,0 +1,10 @@
+# Decisions Log
+
+Format: date · decision · why · who approved.
+
+- 2026-12-07 · Hark is Chief Orchestrator; Architect/Builder/Tester/Reviewer/Researcher are roles Hark runs, plus outside AIs as independent reviewers. · Three equal AIs argue in circles; one owner of the plan keeps it moving. · Owner (directive).
+- 2026-12-07 · GitHub repo is the single source of truth (code, tasks, decisions, history, tests). · Every agent reads the same files; no copy-pasting chats. · Owner (directive).
+- 2026-12-07 · FAE v0 is a no-build plain-JS PWA. · Works on Android and iPhone, nothing to install, no build server, easy for any AI to read. · Hark (routine).
+- 2026-12-07 · Orb drawn with Canvas 2D radial gradients, not WebGL. · Runs well on a budget Android phone (Galaxy A16), simpler, fewer failure points. Can upgrade later. · Hark (routine).
+- 2026-12-07 · Work on branches + pull requests; main only changes through a merged PR. · Never overwrite working code. · Owner (directive).
+- 2026-12-07 · Budget $0. Groq for FAE chat, Gemini free tier for reviews, Cloudflare Workers free tier for the key proxy, GitHub Pages for hosting. · Free tiers cover v0. · Owner (directive).

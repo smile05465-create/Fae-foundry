@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>FAE</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <canvas id="orb" aria-label="FAE, a floating mist spirit" role="img"></canvas>
+    <p id="state-label" aria-live="polite">Idle</p>
+    <nav id="states" aria-label="FAE state (dev preview)"></nav>
+    <label class="rm"><input type="checkbox" id="rm" /> Reduce motion</label>
+    <p class="note">Phase 1 preview. Chat arrives in Phase 2.</p>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
