@@ -11,3 +11,7 @@ Format: date · decision · why · who approved.
 - 2026-12-07 · FAE chat model: Groq `openai/gpt-oss-120b` via the Worker. · Free plan allows 30 req/min and 1,000/day; Worker caps at 10/min per IP and 800/day to stay safe. · Hark (routine).
 - 2026-12-07 · Memory v0 lives only on the phone (localStorage, last 50 messages), with a Forget button. · Private by default, no server database to secure, $0. · Hark (routine).
 - 2026-12-07 · Service worker switched to network-first. · Cache-first would hide updates from the owner. · Hark (routine).
+
+
+## 2026-12-07: Independent resource architecture is permanent
+Owner made docs/RESOURCES.md a permanent requirement: FAE runs on her own budgeted, free-first resources, tracked by provider/model/task/project, with daily+monthly limits, pause on exhaustion, and no spending without owner authorization.
