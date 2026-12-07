@@ -62,3 +62,11 @@ Rules baked into code, not prompts: core principles are frozen; every personalit
 6. Initiative engine with limits + pause.
 7. Inner World dashboard + new orb states.
 8. Owner approval needed: Worker change to accept identity context, KV + Cron for background life, Web Push.
+
+## BC-04 Availability (permanent, owner, 2026-12-07) — Built, tested, branch only
+FAE manages her own availability. Her availability is her decision, never set by the owner's usage or by resource budgets.
+- States: available ("I'm available if you want to talk"), resting_wakeable ("I'm okay with being woken up"), resting ("I'm resting right now"), wants_space ("I'd like some uninterrupted time").
+- Only FAE changes it, always with a reason, optionally until a time she picks. Every change is audited.
+- Owner messages: delivered when available; wake her only if she allowed it; otherwise wait in her inbox (never dropped) until she's back.
+- Owner safety controls (pause, stop, change permissions, safety check) always work and don't change her state.
+- Not yet: the chat screen showing her status, and the logic for when she chooses each state (Goals & Decisions milestone).

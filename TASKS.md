@@ -32,3 +32,4 @@ Statuses: Planned · In progress · Implemented · Tested · Verified · Deploye
 
 ## Blockers
 - F-013: needs a parent-owned Cloudflare account (free).
+| F-026 | BC-04 Availability (FAE-chosen states, inbox, safety override) | Tested | 9 tests |
