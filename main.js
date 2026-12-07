@@ -1,7 +1,7 @@
 import { STATES, StateMachine } from './states.js';
 import { MistOrb } from './orb.js';
 import { loadMemory, saveMemory, clearMemory, ask } from './chat.js';
-import { canListen, speak, stopSpeaking, listenOnce, listenErrorText } from './voice.js';
+import { canListen, canSpeak, speak, stopSpeaking, unlockSpeech, warmVoices, listenOnce, listenErrorText } from './voice.js';
 
 const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 const rmBox = document.getElementById('rm');
@@ -48,6 +48,7 @@ form.addEventListener('submit', (e) => {
   const text = input.value.trim();
   if (!text || busy) return;
   input.value = '';
+  if (!muteBox.checked) unlockSpeech();
   send(text);
 });
 
@@ -62,7 +63,10 @@ async function send(text) {
     saveMemory(memory);
     bubble('assistant', r.reply);
     machine.set(STATES[r.state] ? r.state : 'happy');
-    if (!muteBox.checked) speak(r.reply);
+    if (!muteBox.checked) {
+      const ok = speak(r.reply);
+      if (!ok) document.getElementById('voice-note').textContent = "This browser won't let me speak. Try Settings, then Test her voice.";
+    }
   } else {
     memory.pop();
     bubble('error', r.error);
@@ -77,10 +81,17 @@ async function send(text) {
 const talk = document.getElementById('talk');
 const note = document.getElementById('voice-note');
 const typeBox = document.getElementById('type-box');
+warmVoices();
+document.getElementById('test-voice').addEventListener('click', () => {
+  if (!canSpeak()) { note.textContent = "This browser can't speak out loud. Chrome can, if you have it."; return; }
+  note.textContent = 'Playing a test. Check your volume if you hear nothing.';
+  speak("Hi boss, it's me. Can you hear me?", { onEnd: () => { note.textContent = ''; } });
+});
 if (!canListen()) { note.textContent = listenErrorText('unsupported'); typeBox.open = true; }
 talk.addEventListener('click', async () => {
   if (busy) return;
   stopSpeaking();
+  if (!muteBox.checked) unlockSpeech();
   note.textContent = '';
   talk.textContent = 'Listening…'; talk.disabled = true;
   machine.set('thinking');

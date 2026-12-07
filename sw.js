@@ -1,5 +1,5 @@
 // Offline cache for the FAE shell. Bump VERSION on every release.
-const VERSION = 'fae-v0.3.0';
+const VERSION = 'fae-v0.3.1';
 const ASSETS = ['./', 'index.html', 'styles.css', 'main.js', 'orb.js', 'states.js', 'chat.js', 'voice.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 

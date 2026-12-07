@@ -50,6 +50,24 @@ export function speak(text, { w = globalThis, onStart, onEnd } = {}) {
   w.speechSynthesis.speak(u);
   return true;
 }
+// Android browsers only allow speech that starts from a tap. Call this inside the
+// tap itself (before any waiting), so her later reply is allowed to play.
+export function unlockSpeech(w = globalThis) {
+  if (!canSpeak(w)) return false;
+  try {
+    const u = new w.SpeechSynthesisUtterance(' ');
+    u.volume = 0;
+    w.speechSynthesis.speak(u);
+    w.speechSynthesis.getVoices();
+    return true;
+  } catch { return false; }
+}
+// Some phones load voices late; keep asking for them so the best one is ready.
+export function warmVoices(w = globalThis) {
+  if (!canSpeak(w)) return;
+  w.speechSynthesis.getVoices();
+  try { w.speechSynthesis.onvoiceschanged = () => w.speechSynthesis.getVoices(); } catch {}
+}
 export function stopSpeaking(w = globalThis) { if (canSpeak(w)) w.speechSynthesis.cancel(); }
 
 // One listen: resolves with what you said, or rejects with a plain reason.
