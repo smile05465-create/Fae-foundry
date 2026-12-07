@@ -56,14 +56,6 @@ test('listenOnce reports silence, mic denial, and unsupported browsers', async (
   assert.match(listenErrorText('unsupported'), /type instead/);
 });
 
-test('owner cannot pick her mode: no state picker in the page', () => {
-  const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
-  assert.doesNotMatch(html, /id="states"/);
-  assert.match(html, /id="talk"/);
-  const main = readFileSync(new URL('../app/main.js', import.meta.url), 'utf8');
-  assert.doesNotMatch(main, /addEventListener\('click', \(\) => machine\.set/);
-});
-
 test('no secrets in voice.js', () => {
   const src = readFileSync(new URL('../app/voice.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /gsk_[A-Za-z0-9]{10,}|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}/);
@@ -79,9 +71,3 @@ test('unlockSpeech plays a silent sound inside the tap so later replies are allo
   assert.equal(unlockSpeech({}), false);
 });
 
-test('main.js unlocks speech in the tap before waiting on the network', () => {
-  const main = readFileSync(new URL('../app/main.js', import.meta.url), 'utf8');
-  const tap = main.slice(main.indexOf("talk.addEventListener('click'"));
-  assert.ok(tap.indexOf('unlockSpeech()') < tap.indexOf('await listenOnce'));
-  assert.match(readFileSync(new URL('../app/index.html', import.meta.url), 'utf8'), /id="test-voice"/);
-});

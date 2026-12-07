@@ -20,7 +20,7 @@ test('service worker caches every file it lists', () => {
 });
 
 test('no secrets or API keys in the frontend', () => {
-  for (const f of ['index.html', 'main.js', 'orb.js', 'states.js', 'chat.js', 'sw.js']) {
+  for (const f of ['index.html', 'main.js', 'orb.js', 'states.js', 'chat.js', 'sw.js', 'voice.js', 'companion.js']) {
     const src = read(f);
     assert.doesNotMatch(src, /gsk_[A-Za-z0-9]{10,}|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}/, `possible key in ${f}`);
   }
