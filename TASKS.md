@@ -1,0 +1,21 @@
+# Task Board
+
+Statuses: Planned · In progress · Implemented · Tested · Verified · Deployed
+
+| ID | Task | Phase | Status | Evidence |
+|----|------|-------|--------|----------|
+| F-001 | Inspect repo state | 0 | Verified | 2026-12-07: 1 commit, README title only. Nothing to preserve. |
+| F-002 | Foundry docs (README, ROADMAP, TASKS, DECISIONS, ARCHITECTURE, SECURITY, WORKFLOW) | 0 | Implemented | This branch |
+| F-003 | CI: run tests on every push/PR | 0 | Implemented | .github/workflows/ci.yml. Verified once the first CI run passes on GitHub. |
+| F-004 | FAE state model (5 states, colors, blending, state machine) | 1 | Tested | tests/states.test.mjs, 6 tests pass locally |
+| F-005 | Mist orb renderer (Canvas 2D, layered mist, breathing, drift) | 1 | Implemented | app/orb.js. Not yet visually verified on a phone. |
+| F-006 | Reduced motion (system setting + manual toggle, saved) | 1 | Implemented | app/main.js. Needs on-device check. |
+| F-007 | Installable PWA (manifest, icons, offline service worker) | 1 | Tested | tests/pwa.test.mjs, 4 tests pass locally |
+| F-008 | Host on GitHub Pages (free) | 1 | Planned | Needs owner OK: makes the app public at a URL |
+| F-009 | Owner checks orb on his Android phone | 1 | Planned | Owner's eyes = Verified |
+| F-010 | Confirm provider age requirements (Groq, Cloudflare, Gemini) with a parent | 2 | Planned | Blocks Phase 2 accounts |
+| F-011 | Cloudflare Worker proxy for Groq with rate + retry limits | 2 | Planned | |
+| F-012 | Chat UI + on-device memory | 2 | Planned | |
+
+## Blockers
+- Visual verification: Hark's sandbox can't run a headless browser right now. Owner check on phone (F-009) or Hark's web browser after Pages is live.
