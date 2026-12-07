@@ -20,7 +20,21 @@ FAE must operate with an independent resource-management system.
 - Building FAE (development sessions) uses the developer's tools, not FAE's resources. That is separate from FAE's runtime.
 - The Worker's current 800/day cap is in-memory per isolate, so it is not a hard cap yet. A durable counter needs KV (free) = owner approval.
 
+## Built (2026-12-07, tested, branch only): app/core/resources.js
+- Ledger of real usage by provider, model, task, project, priority, tokens.
+- Providers: local (free, unlimited), groq (1,000/day, 30,000/month), cloudflare (100,000/day). All free; limits configurable.
+- Shared-quota rules: 50% of each shared provider is reserved for chat. FAE's self-chosen work gets 25% of Groq daily (250) and monthly; background gets half of that.
+- Priorities: essential (owner chat) > owner_requested > self_chosen > background. Owner chat is never blocked by FAE's budgets.
+- Never assumes capacity: self-chosen network work needs a real provider reading less than 1 hour old, and uses the higher of local count vs provider reading.
+- Forecast says yes/no with a reason and a resume time. plan() runs what fits (local first) and auto-pauses the rest; resumable() brings work back after reset.
+- Hard spending block: paid providers or any money cost route through the permission guard (spend_money is FORBIDDEN; no grant unlocks it). Refusals are logged.
+- Owner pause-all switch. Response cache with expiry; cache hits counted as saved calls.
+- snapshot() = dashboard data: used, limit, remaining, FAE budget, reset time, verified flag, breakdowns, paused queue.
+
+## Known limits
+- Real Groq readings need the Worker to pass back Groq's rate-limit headers. That is a Worker change + redeploy (owner approval). Until then, self-chosen Groq work stays paused with reason usage_unknown; local work runs.
+- The Worker's own 800/day cap is still in-memory. Durable server counter needs KV (owner approval).
+
 ## Planned
-- app/core/resources.js: local ledger by provider/model/task/project, daily + monthly budgets, priority tiers (essential chat > owner-requested > self-chosen), pause/resume, response cache.
 - Server-side durable counter (KV) when approved.
 - Resources panel in the Inner World dashboard.

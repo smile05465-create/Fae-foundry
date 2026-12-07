@@ -22,7 +22,8 @@ Statuses: Planned · In progress · Implemented · Tested · Verified · Deploye
 | F-016 | Core store + permission guard (default deny, frozen forbidden list) | 3 | Tested | app/core/store.js, permissions.js; tests/core.test.mjs |
 | F-017 | BC-01 Identity Engine (persistent, logged, reversible, frozen principles) | 3 | Tested | app/core/identity.js; 7 tests. Not wired into UI or Worker yet. |
 | F-018 | BC-02/03 Interest + Curiosity engines + audit log | 3 | Tested | app/core/interests.js, curiosity.js, audit.js; tests/interests.test.mjs (13 tests). Local only, no AI calls. Not wired into UI yet. |
-| F-019 | BC-04 Goals + decisions | 3 | Planned | |
+| F-025 | Resource Manager (budgets, shared-quota rules, forecasting, auto-pause, spending block, cache, dashboard data) | 3 | Tested | app/core/resources.js; tests/resources.test.mjs (15 tests). Real Groq readings need Worker change (F-024). |
+| F-019 | BC-04 Goals + decisions | 3 | Planned | Next |
 | F-020 | BC-05 Categorized memory + reflection | 3 | Planned | |
 | F-021 | BC-06 Scheduler (foreground) | 3 | Planned | |
 | F-022 | BC-07 Initiative + limits + pause | 3 | Planned | |
