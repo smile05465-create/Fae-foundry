@@ -84,7 +84,7 @@ test('essential owner chat is never blocked by FAE budgets, only by the provider
 });
 
 test('hard spending protection: paid providers and money costs are always refused', () => {
-  const paid = { ...DEFAULT_PROVIDERS, openai: { label: 'paid', paid: true, unit: 'requests', daily: 1e9, monthly: 1e9, network: true } };
+  const paid = { ...DEFAULT_PROVIDERS, openai: { label: 'paid', pool: 'fae', paid: true, unit: 'requests', daily: 1e9, monthly: 1e9, network: true } };
   const { r, audit } = rm(undefined, paid);
   assert.equal(r.forecast({ name: 'x', provider: 'openai', priority: 'essential' }).reason, 'spending_forbidden');
   assert.equal(r.forecast({ name: 'y', provider: 'local', costUSD: 0.01 }).reason, 'spending_forbidden');
@@ -145,4 +145,23 @@ test('unknown providers and priorities are rejected', () => {
   const { r } = rm();
   assert.throws(() => r.forecast({ provider: 'mystery' }));
   assert.throws(() => r.forecast({ provider: 'local', priority: 'urgent!!' }));
+});
+
+test('resource independence: owner-reserved pools are never used, no fallback, even for essential', () => {
+  const providers = { ...DEFAULT_PROVIDERS,
+    owner_chatgpt: { label: "Owner's ChatGPT", pool: 'owner_reserved', paid: false, unit: 'requests', daily: 1e6, monthly: 1e6, network: true } };
+  const { r } = rm(undefined, providers);
+  r.observe('groq', { used: 1000, limit: 1000, source: 't' }); // FAE's Groq exhausted
+  for (const priority of ['essential', 'owner_requested', 'self_chosen', 'background'])
+    assert.equal(r.forecast({ name: 'x', provider: 'owner_chatgpt', priority }).reason, 'owner_resource_reserved');
+  assert.throws(() => r.record({ provider: 'owner_chatgpt' }));
+  const { run, paused } = r.plan([{ name: 'explore', provider: 'groq', priority: 'self_chosen' }, { name: 'think locally', provider: 'local' }]);
+  assert.deepEqual(run.map((t) => t.name), ['think locally']); // falls back to on-device, never to owner's
+  assert.equal(paused[0].reason, 'chat_reserve_protected');
+  assert.equal(r.snapshot().providers.find((p) => p.provider === 'owner_chatgpt').pool, 'owner_reserved');
+});
+
+test('a provider without a valid pool is rejected', () => {
+  const { r } = rm(undefined, { ...DEFAULT_PROVIDERS, odd: { label: 'x', paid: false, daily: 1, monthly: 1, network: true } });
+  assert.throws(() => r.forecast({ provider: 'odd' }));
 });

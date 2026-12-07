@@ -38,3 +38,18 @@ FAE must operate with an independent resource-management system.
 ## Planned
 - Server-side durable counter (KV) when approved.
 - Resources panel in the Inner World dashboard.
+
+# FAE Resource Independence (permanent requirement, owner, 2026-12-07)
+
+1. Independent identity: FAE may have a dedicated email identity. Account creation must respect provider age rules and terms. No falsifying age, identity, or ownership.
+2. Independent API infrastructure: dedicated API accounts and keys legitimately set up for FAE under an eligible (adult) account owner. FAE's own free allocations come first. Separate budgets, tracking, credentials.
+3. Protect the owner's resources: the owner's personal API accounts, keys, ChatGPT usage, subscriptions, and credits are reserved. FAE never borrows them automatically. No fallback to them without an explicit architecture change.
+4. Exhaustion: switch to on-device work, queue what can't finish, resume after reset, never silently use owner allocations.
+5. Security: keys stored server-side only, never in the client, never sent to unauthorized services. Never bypass age limits, verification, or provider policies.
+6. Preserve the Resource Manager and extend it with FAE-owned pools.
+
+This requirement does not authorize account creation, purchases, deployment, or spending.
+
+## Implemented (tested, branch only)
+- Every provider has a pool: `fae` or `owner_reserved`. Owner-reserved providers are refused for every priority (even essential) and can't be recorded against. A provider with no valid pool is rejected.
+- Current pools: local, Groq (dedicated "fae-worker" key on the parent-owned free account), and Cloudflare (parent-owned free account) are tagged `fae`. To be confirmed by the owner.

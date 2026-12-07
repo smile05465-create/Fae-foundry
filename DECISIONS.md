@@ -15,3 +15,6 @@ Format: date · decision · why · who approved.
 
 ## 2026-12-07: Independent resource architecture is permanent
 Owner made docs/RESOURCES.md a permanent requirement: FAE runs on her own budgeted, free-first resources, tracked by provider/model/task/project, with daily+monthly limits, pause on exhaustion, and no spending without owner authorization.
+
+## 2026-12-07: FAE resource independence
+FAE runs only on pools set up for her. The owner's personal resources are reserved with no automatic fallback. No age/identity falsification. Doesn't authorize account creation or spending. See docs/RESOURCES.md.

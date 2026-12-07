@@ -12,12 +12,17 @@ export const KEY = 'fae.core.resources';
 
 // Limits are the free-plan numbers as documented on 2026-12-07; every one is configurable.
 export const DEFAULT_PROVIDERS = Object.freeze({
-  local:      { label: 'On-device processing', paid: false, unit: 'ops', daily: Infinity, monthly: Infinity, shared: false, network: false },
-  groq:       { label: 'Groq (free plan, parent-owned)', paid: false, unit: 'requests', daily: 1000, monthly: 30000,
+  local:      { label: 'On-device processing', pool: 'fae', paid: false, unit: 'ops', daily: Infinity, monthly: Infinity, shared: false, network: false },
+  groq:       { label: 'Groq (free plan, dedicated FAE key, parent-owned)', pool: 'fae', paid: false, unit: 'requests', daily: 1000, monthly: 30000,
                 shared: true, faeShare: 0.25, chatReserve: 0.5, resetUtcHour: 0, network: true },
-  cloudflare: { label: 'Cloudflare Workers (free plan)', paid: false, unit: 'requests', daily: 100000, monthly: 3000000,
+  cloudflare: { label: 'Cloudflare Workers (free plan, parent-owned)', pool: 'fae', paid: false, unit: 'requests', daily: 100000, monthly: 3000000,
                 shared: true, faeShare: 0.1, chatReserve: 0.5, resetUtcHour: 0, network: true },
 });
+
+// Resource independence: every provider belongs to a pool. 'fae' = legitimately set up for FAE.
+// 'owner_reserved' = the owner's personal accounts/keys/subscriptions: FAE never uses them, with no fallback,
+// unless the owner explicitly makes an architecture change (code edit), never at runtime.
+export const POOLS = Object.freeze(['fae', 'owner_reserved']);
 
 // Lower number = more important.
 export const PRIORITY = Object.freeze({ essential: 0, owner_requested: 1, self_chosen: 2, background: 3 });
@@ -45,6 +50,7 @@ export class ResourceManager {
   record({ provider, amount = 1, model = null, task = 'unknown', project = 'fae', priority = 'self_chosen', tokens = 0 }) {
     const p = this._provider(provider);
     if (p.paid) throw new Error(`Refusing to record paid usage on ${provider}`);
+    if (p.pool !== 'fae') throw new Error(`Refusing to record usage on owner-reserved ${provider}`);
     const at = this.now().toISOString();
     this.state.ledger.push({ at, provider, amount, model, task, project, priority, tokens });
     this._save();
@@ -63,6 +69,7 @@ export class ResourceManager {
   _provider(name) {
     const p = this.providers[name];
     if (!p) throw new Error(`Unknown provider: ${name}`);
+    if (!POOLS.includes(p.pool)) throw new Error(`Provider ${name} has no valid pool`);
     return p;
   }
 
@@ -107,6 +114,7 @@ export class ResourceManager {
       const g = check('spend_money');
       if (!g.allowed) return deny('spending_forbidden');
     }
+    if (p.pool !== 'fae') return deny('owner_resource_reserved');
     if (this.state.pausedAll && priority !== 'essential') return deny('paused_by_owner');
     if (!p.network) return { affordable: true, reason: 'local_free', provider, amount, priority, name, remainingAfter: Infinity };
 
@@ -207,7 +215,7 @@ export class ResourceManager {
     const rows = Object.entries(this.providers).map(([name, p]) => {
       const u = this.usage(name);
       const faeDaily = Number.isFinite(p.daily) ? Math.floor(p.daily * (p.faeShare || 0)) : Infinity;
-      return { provider: name, label: p.label, tier: p.paid ? 'paid (blocked)' : 'free', unit: p.unit,
+      return { provider: name, label: p.label, pool: p.pool, tier: p.paid ? 'paid (blocked)' : 'free', unit: p.unit,
         usedToday: u.usedToday, limit: u.limit, remaining: Number.isFinite(u.limit) ? Math.max(0, u.limit - u.usedToday) : Infinity,
         faeUsedToday: u.faeToday, faeDailyBudget: faeDaily, monthUsed: u.month, verified: u.verified,
         observedAt: u.observedAt, resetAt: u.resetAt, ...this.breakdown(name) };
