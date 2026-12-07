@@ -40,7 +40,10 @@ app/core/
   store.js        versioned records (localStorage now; KV later)
   permissions.js  code-level guard: ALLOWED / NEEDS_OWNER / FORBIDDEN, default deny
   identity.js     BC-01: traits, style, values, interests, habits, mood; logged + reversible
-  (next) interests.js, curiosity.js, goals.js, memory.js, scheduler.js, initiative.js
+  audit.js        append-only log of every engine action (max 500)
+  interests.js    BC-02
+  curiosity.js    BC-03
+  (next) goals.js, memory.js, scheduler.js, initiative.js
 ```
 
 Rules baked into code, not prompts: core principles are frozen; every personality change needs a reason and is logged with before/after; traits move at most 0.1 per change; unknown actions are denied.
@@ -48,7 +51,11 @@ Rules baked into code, not prompts: core principles are frozen; every personalit
 ## Milestones
 
 1. DONE (tested, branch only): store, permission guard, Identity Engine, 8 tests.
-2. Interest + Curiosity engines (local, no new network).
+2. DONE (tested, branch only): Interest + Curiosity engines + audit log, 13 tests.
+   - Interests grow from conversation (local topic finder) and exploration, max +0.1 per event, fade 0.02/day (max 0.1 at once), go dormant under 0.15, never silently deleted, can revive.
+   - An interest that reaches 0.5 joins Identity via evolve() (logged, reversible).
+   - Curiosity makes its own questions (explore, connect two interests, revisit after 7 days, small ideas), each with a reason; dedupes; max 20 open (oldest set aside, kept).
+   - Answers tagged fact / guess / opinion. Resolving a question counts as visiting its interests.
 3. Goals + decision engine.
 4. Categorized memory + reflection, with view/correct/delete.
 5. Scheduler (foreground tick while app open).

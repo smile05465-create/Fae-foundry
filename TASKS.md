@@ -21,7 +21,7 @@ Statuses: Planned · In progress · Implemented · Tested · Verified · Deploye
 | F-015 | Phase 3 audit + gap analysis | 3 | Implemented | docs/BEHAVIORAL_CORE.md |
 | F-016 | Core store + permission guard (default deny, frozen forbidden list) | 3 | Tested | app/core/store.js, permissions.js; tests/core.test.mjs |
 | F-017 | BC-01 Identity Engine (persistent, logged, reversible, frozen principles) | 3 | Tested | app/core/identity.js; 7 tests. Not wired into UI or Worker yet. |
-| F-018 | BC-02/03 Interest + Curiosity engines | 3 | Planned | |
+| F-018 | BC-02/03 Interest + Curiosity engines + audit log | 3 | Tested | app/core/interests.js, curiosity.js, audit.js; tests/interests.test.mjs (13 tests). Local only, no AI calls. Not wired into UI yet. |
 | F-019 | BC-04 Goals + decisions | 3 | Planned | |
 | F-020 | BC-05 Categorized memory + reflection | 3 | Planned | |
 | F-021 | BC-06 Scheduler (foreground) | 3 | Planned | |
