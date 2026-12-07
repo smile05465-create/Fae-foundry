@@ -35,7 +35,7 @@ export function speakable(text = '') {
     .trim();
 }
 
-export function speak(text, { w = globalThis, onStart, onEnd } = {}) {
+export function speak(text, { w = globalThis, onStart, onEnd, onWord } = {}) {
   if (!canSpeak(w)) { onEnd?.(); return false; }
   const say = speakable(text);
   if (!say) { onEnd?.(); return false; }
@@ -45,6 +45,7 @@ export function speak(text, { w = globalThis, onStart, onEnd } = {}) {
   if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
   u.rate = 1; u.pitch = 1.05;
   u.onstart = () => onStart?.();
+  u.onboundary = () => onWord?.();
   u.onend = () => onEnd?.();
   u.onerror = () => onEnd?.();
   w.speechSynthesis.speak(u);

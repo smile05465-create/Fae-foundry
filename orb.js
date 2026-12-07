@@ -43,6 +43,8 @@ export class MistOrb {
   }
 
   setReducedMotion(v) { this.reducedMotion = v; }
+  // 0..1 burst while she speaks (driven by word boundaries); decays on its own.
+  kick(amount = 1) { this.level = Math.min(1, (this.level || 0) + amount * 0.6); }
 
   current(now) {
     const t = this.reducedMotion ? 1 : (now - this.transitionStart) / TRANSITION_MS;
@@ -56,7 +58,8 @@ export class MistOrb {
     const { ctx, w, h } = this;
     const cx = w / 2, cy = h / 2;
     const base = Math.min(w, h) * 0.22 * s.spread;
-    const breathe = 1 + Math.sin(time * 2 * s.speed) * s.pulse;
+    this.level = (this.level || 0) * 0.92;
+    const breathe = 1 + Math.sin(time * 2 * s.speed) * s.pulse + (this.reducedMotion ? 0 : this.level * 0.08);
     const bob = this.reducedMotion ? 0 : Math.sin(time * 0.8) * base * 0.06;
 
     ctx.clearRect(0, 0, w, h);
@@ -91,6 +94,17 @@ export class MistOrb {
     g.addColorStop(1, rgba(s.core, 0));
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(cx, cy + bob, base * breathe, 0, Math.PI * 2); ctx.fill();
+
+    // glowing rim (like the reference image): cyan to violet
+    const rimR = base * 1.25 * breathe;
+    const rim = ctx.createLinearGradient(cx - rimR, cy - rimR, cx + rimR, cy + rimR);
+    rim.addColorStop(0, rgba([90, 230, 255], 0.55));
+    rim.addColorStop(0.5, rgba(s.core, 0.35));
+    rim.addColorStop(1, rgba([200, 120, 255], 0.5));
+    ctx.strokeStyle = rim; ctx.lineWidth = Math.max(1.5, base * 0.035);
+    ctx.shadowColor = rgba(s.glow, 0.9); ctx.shadowBlur = base * (0.25 + this.level * 0.3);
+    ctx.beginPath(); ctx.arc(cx, cy + bob, rimR, 0, Math.PI * 2); ctx.stroke();
+    ctx.shadowBlur = 0;
 
     ctx.globalCompositeOperation = 'source-over';
     requestAnimationFrame(this.loop);
