@@ -19,7 +19,7 @@ main { min-height: 100dvh; display: flex; flex-direction: column; align-items: c
 #log li.error { align-self: center; opacity: .7; font-size: 13px; }
 #say { display: flex; gap: 8px; }
 #msg { flex: 1; min-height: 44px; border-radius: 999px; border: 1px solid #2a2a3a; background: #0f0f18; color: inherit; padding: 0 16px; font-size: 16px; }
-#say button, #forget { min-height: 44px; border-radius: 999px; border: 1px solid #3a3f6a; background: #1a1c2e; color: inherit; padding: 0 18px; font-size: 15px; }
+#say button, #forget, #test-voice { min-height: 44px; border-radius: 999px; border: 1px solid #3a3f6a; background: #1a1c2e; color: inherit; padding: 0 18px; font-size: 15px; }
 .dev { width: min(100%, 520px); font-size: 14px; opacity: .85; }
 .dev summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .dev > * + * { margin-top: 8px; }

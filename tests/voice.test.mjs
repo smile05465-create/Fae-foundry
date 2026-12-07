@@ -68,3 +68,20 @@ test('no secrets in voice.js', () => {
   const src = readFileSync(new URL('../app/voice.js', import.meta.url), 'utf8');
   assert.doesNotMatch(src, /gsk_[A-Za-z0-9]{10,}|AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}/);
 });
+
+test('unlockSpeech plays a silent sound inside the tap so later replies are allowed', async () => {
+  const { unlockSpeech } = await import('../app/voice.js');
+  let spoken = null;
+  function U(t) { this.text = t; }
+  const w = { SpeechSynthesisUtterance: U, speechSynthesis: { speak: (u) => { spoken = u; }, getVoices: () => [] } };
+  assert.equal(unlockSpeech(w), true);
+  assert.equal(spoken.volume, 0);
+  assert.equal(unlockSpeech({}), false);
+});
+
+test('main.js unlocks speech in the tap before waiting on the network', () => {
+  const main = readFileSync(new URL('../app/main.js', import.meta.url), 'utf8');
+  const tap = main.slice(main.indexOf("talk.addEventListener('click'"));
+  assert.ok(tap.indexOf('unlockSpeech()') < tap.indexOf('await listenOnce'));
+  assert.match(readFileSync(new URL('../app/index.html', import.meta.url), 'utf8'), /id="test-voice"/);
+});
