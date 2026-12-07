@@ -6,7 +6,6 @@ main { min-height: 100dvh; display: flex; flex-direction: column; align-items: c
   justify-content: center; gap: 14px; padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px); }
 #orb { width: min(70vw, 300px); aspect-ratio: 1; display: block; }
 #state-label { margin: 0; letter-spacing: .2em; text-transform: uppercase; font-size: 13px; opacity: .75; }
-#states { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 #states button { background: #12121c; color: inherit; border: 1px solid #2a2a3a; border-radius: 999px;
   padding: 10px 16px; font-size: 14px; min-height: 44px; }
 #states button[aria-pressed="true"] { border-color: #8fa4ff; background: #1a1c2e; }
@@ -24,3 +23,9 @@ main { min-height: 100dvh; display: flex; flex-direction: column; align-items: c
 .dev { width: min(100%, 520px); font-size: 14px; opacity: .85; }
 .dev summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .dev > * + * { margin-top: 8px; }
+#talk { align-self: center; min-height: 72px; min-width: 200px; border-radius: 999px; border: 1px solid #5a63a8;
+  background: radial-gradient(circle at 50% 40%, #2a2f55, #15172a); color: inherit; font-size: 18px; letter-spacing: .05em; padding: 0 28px; }
+#talk:disabled { opacity: .7; border-color: #8fa4ff; }
+#type-box { font-size: 14px; opacity: .85; }
+#type-box summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+#voice-note { text-align: center; min-height: 1em; }

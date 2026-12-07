@@ -1,6 +1,7 @@
-import { STATES, STATE_NAMES, StateMachine } from './states.js';
+import { STATES, StateMachine } from './states.js';
 import { MistOrb } from './orb.js';
 import { loadMemory, saveMemory, clearMemory, ask } from './chat.js';
+import { canListen, speak, stopSpeaking, listenOnce, listenErrorText } from './voice.js';
 
 const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 const rmBox = document.getElementById('rm');
@@ -11,20 +12,10 @@ rmBox.checked = reduced;
 const orb = new MistOrb(document.getElementById('orb'), { reducedMotion: reduced });
 const machine = new StateMachine('idle');
 const label = document.getElementById('state-label');
-const nav = document.getElementById('states');
-
-for (const name of STATE_NAMES) {
-  const b = document.createElement('button');
-  b.textContent = STATES[name].label;
-  b.dataset.state = name;
-  b.setAttribute('aria-pressed', String(name === 'idle'));
-  b.addEventListener('click', () => machine.set(name));
-  nav.appendChild(b);
-}
+// FAE chooses her own state. The owner never picks it.
 machine.onChange((name) => {
   orb.setState(name);
   label.textContent = STATES[name].label;
-  nav.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.state === name)));
 });
 rmBox.addEventListener('change', () => {
   orb.setReducedMotion(rmBox.checked);
@@ -48,11 +39,20 @@ memory.forEach((m) => bubble(m.role, m.content));
 
 let busy = false;
 let idleTimer;
-form.addEventListener('submit', async (e) => {
+const muteBox = document.getElementById('mute');
+muteBox.checked = localStorage.getItem('fae.mute') === 'true';
+muteBox.addEventListener('change', () => { localStorage.setItem('fae.mute', String(muteBox.checked)); if (muteBox.checked) stopSpeaking(); });
+
+form.addEventListener('submit', (e) => {
   e.preventDefault();
   const text = input.value.trim();
   if (!text || busy) return;
-  busy = true; input.value = '';
+  input.value = '';
+  send(text);
+});
+
+async function send(text) {
+  busy = true;
   memory.push({ role: 'user', content: text });
   bubble('user', text);
   machine.set('thinking');
@@ -62,6 +62,7 @@ form.addEventListener('submit', async (e) => {
     saveMemory(memory);
     bubble('assistant', r.reply);
     machine.set(STATES[r.state] ? r.state : 'happy');
+    if (!muteBox.checked) speak(r.reply);
   } else {
     memory.pop();
     bubble('error', r.error);
@@ -70,6 +71,29 @@ form.addEventListener('submit', async (e) => {
   clearTimeout(idleTimer);
   idleTimer = setTimeout(() => machine.set('idle'), 6000);
   busy = false;
+}
+
+// Voice: tap, talk, she answers out loud.
+const talk = document.getElementById('talk');
+const note = document.getElementById('voice-note');
+const typeBox = document.getElementById('type-box');
+if (!canListen()) { note.textContent = listenErrorText('unsupported'); typeBox.open = true; }
+talk.addEventListener('click', async () => {
+  if (busy) return;
+  stopSpeaking();
+  note.textContent = '';
+  talk.textContent = 'Listening…'; talk.disabled = true;
+  machine.set('thinking');
+  try {
+    const heard = await listenOnce();
+    talk.textContent = 'Tap to talk'; talk.disabled = false;
+    await send(heard);
+  } catch (err) {
+    talk.textContent = 'Tap to talk'; talk.disabled = false;
+    note.textContent = listenErrorText(err.message);
+    if (err.message === 'unsupported') typeBox.open = true;
+    machine.set('idle');
+  }
 });
 
 document.getElementById('forget').addEventListener('click', () => {

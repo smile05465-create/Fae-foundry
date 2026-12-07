@@ -18,14 +18,19 @@
     <p id="state-label" aria-live="polite">Idle</p>
     <section id="chat" aria-label="Conversation with FAE">
       <ol id="log" aria-live="polite"></ol>
+      <button type="button" id="talk" aria-label="Talk to FAE">Tap to talk</button>
+      <p id="voice-note" class="note" aria-live="polite"></p>
+      <details id="type-box">
+        <summary>Type instead</summary>
       <form id="say" autocomplete="off">
         <input id="msg" maxlength="4000" placeholder="Talk to FAE" aria-label="Message to FAE" />
         <button type="submit">Send</button>
       </form>
+      </details>
     </section>
     <details class="dev">
       <summary>Settings</summary>
-      <nav id="states" aria-label="FAE state (preview)"></nav>
+      <label class="rm"><input type="checkbox" id="mute" /> Don't read replies out loud</label>
       <label class="rm"><input type="checkbox" id="rm" /> Reduce motion</label>
       <button type="button" id="forget">Forget our chats</button>
     </details>
