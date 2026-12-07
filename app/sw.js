@@ -1,6 +1,6 @@
 // Offline cache for the FAE shell. Bump VERSION on every release.
-const VERSION = 'fae-v0.1.0';
-const ASSETS = ['./', 'index.html', 'styles.css', 'main.js', 'orb.js', 'states.js',
+const VERSION = 'fae-v0.2.0';
+const ASSETS = ['./', 'index.html', 'styles.css', 'main.js', 'orb.js', 'states.js', 'chat.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -12,5 +12,11 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+  if (new URL(e.request.url).origin !== self.location.origin) return;
+  // Network first so updates show up; cache as offline fallback.
+  e.respondWith(fetch(e.request).then((res) => {
+    const copy = res.clone();
+    caches.open(VERSION).then((c) => c.put(e.request, copy));
+    return res;
+  }).catch(() => caches.match(e.request)));
 });

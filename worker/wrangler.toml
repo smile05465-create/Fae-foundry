@@ -1,0 +1,6 @@
+name = "fae-worker"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# The Groq key is NOT stored here. Set it with:
+#   wrangler secret put GROQ_API_KEY
